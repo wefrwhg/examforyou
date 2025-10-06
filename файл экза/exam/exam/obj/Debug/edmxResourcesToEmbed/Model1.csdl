@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="typfdbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="firstname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="lastname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="isLocked" Type="Boolean" />
+    <NavigationProperty Name="Reservations" Relationship="typfdbModel.FK_Reservations_Users" FromRole="Users" ToRole="Reservations" />
+    <NavigationProperty Name="Rooms" Relationship="typfdbModel.FK_Rooms_Users" FromRole="Users" ToRole="Rooms" />
+  </EntityType>
+  <EntityContainer Name="typfdbEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Users" EntityType="Self.Users" />
+    <EntitySet Name="Reservations" EntityType="typfdbModel.Reservations" />
+    <EntitySet Name="Rooms" EntityType="typfdbModel.Rooms" />
+    <EntitySet Name="sysdiagrams" EntityType="typfdbModel.sysdiagrams" />
+    <AssociationSet Name="FK_Reservations_Users" Association="typfdbModel.FK_Reservations_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Reservations" EntitySet="Reservations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Rooms_Users" Association="typfdbModel.FK_Rooms_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Rooms" EntitySet="Rooms" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Reservations">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="users_id" Type="Int32" />
+    <Property Name="check_in" Type="DateTime" Precision="3" />
+    <Property Name="check_out" Type="DateTime" Precision="3" />
+    <Property Name="price" Type="Int32" />
+    <NavigationProperty Name="Users" Relationship="typfdbModel.FK_Reservations_Users" FromRole="Reservations" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="Rooms">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="number_room" Type="Int32" />
+    <Property Name="users_id" Type="Int32" />
+    <NavigationProperty Name="Users" Relationship="typfdbModel.FK_Rooms_Users" FromRole="Rooms" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK_Reservations_Users">
+    <End Type="typfdbModel.Users" Role="Users" Multiplicity="0..1" />
+    <End Type="typfdbModel.Reservations" Role="Reservations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Reservations">
+        <PropertyRef Name="users_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Rooms_Users">
+    <End Type="typfdbModel.Users" Role="Users" Multiplicity="0..1" />
+    <End Type="typfdbModel.Rooms" Role="Rooms" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Rooms">
+        <PropertyRef Name="users_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>
